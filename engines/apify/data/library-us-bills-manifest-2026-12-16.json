@@ -2,7 +2,7 @@
  "library": "us-bills",
  "title": "US bills and resolutions with their official summaries, 116th to 119th Congress",
  "built": "2026-12-16",
- "built_at": "2026-12-16T04:49:04Z",
+ "built_at": "2026-12-16T19:59:01Z",
  "shards_in_spec": [
   "116",
   "117",
@@ -596,8 +596,8 @@
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/hr/BILLSUM-119-hr.zip",
    "role": "summary",
-   "size": 5159858,
-   "sha256": "91e00bf99770c5373fb46428d4d9c0b0d01c32c28f82759248a3c5852ad0ba98"
+   "size": 5168017,
+   "sha256": "217c77dec2d1166394a6e635ca0bd131e1510ac80b0d9a38cb5b60103e2d3455"
   },
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119-1-hr.zip",
@@ -608,14 +608,14 @@
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/hr/BILLS-119-2-hr.zip",
    "role": "text",
-   "size": 49426383,
-   "sha256": "524b8434171ee24e26d3e23fc6ca63b33321b0e3c871558a1137a70549a70271"
+   "size": 49806927,
+   "sha256": "f7d3ee4558c777e294d1ca909cb734f7698b353a18d9fb3532d9ef18f8ef9f0e"
   },
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/s/BILLSUM-119-s.zip",
    "role": "summary",
-   "size": 2438027,
-   "sha256": "ce8b0a8d60756de229c374f6eea0262b949ecbd96826a4bdca5ce09c16a47351"
+   "size": 2448069,
+   "sha256": "7db83c35fbb0a00bd9b8eff6d0cfa97ed39267f1c9cfcd02161541e0329de827"
   },
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/s/BILLS-119-1-s.zip",
@@ -626,14 +626,14 @@
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/s/BILLS-119-2-s.zip",
    "role": "text",
-   "size": 23868825,
-   "sha256": "a6cb12c6ac5d144e2ffe6571fe6bcbafd60866d1deb6fee81b5357754810862c"
+   "size": 23909238,
+   "sha256": "fdd7cbbd36a05e1587fbf39d599374d858340231b046e5ddd91ca98b91fc6fa1"
   },
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/hres/BILLSUM-119-hres.zip",
    "role": "summary",
-   "size": 600977,
-   "sha256": "dbbe9e9540880f0b8728d209a958d21362836d9dbdab94436722252877b338ef"
+   "size": 605974,
+   "sha256": "edc493e631de2f7a97fd3532a0bc0ec40091a8899b16168a6ab9036e49e4e764"
   },
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/hres/BILLS-119-1-hres.zip",
@@ -644,8 +644,8 @@
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/hres/BILLS-119-2-hres.zip",
    "role": "text",
-   "size": 2795827,
-   "sha256": "d02938195f633a198cb59cfd552d714a3d37a180da1c523bc5c522f6e32ce8d5"
+   "size": 2798431,
+   "sha256": "7de163bc0ddb2c32933e93edab0b084985e1173b224379957d2de5f2d80dcdcd"
   },
   {
    "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/hjres/BILLSUM-119-hjres.zip",
@@ -744,8 +744,8 @@
    "rows": 19937,
    "format": "parquet",
    "file": "us-bills-116.parquet",
-   "bytes": 80749203,
-   "sha256": "d8996976f09d4ac57c02e515ad905be2f528ba5d7720e8e4ff359d77628c9942",
+   "bytes": 80749205,
+   "sha256": "16b66adeb5d4515b30c48bf71e58a4483f6ce37071f2d478c6b2418602fe1546",
    "stats": {
     "congress": 116,
     "summary_files": 16592,
@@ -816,8 +816,8 @@
    "rows": 21200,
    "format": "parquet",
    "file": "us-bills-117.parquet",
-   "bytes": 90950082,
-   "sha256": "7f99a4df62c10703064708aec7750a1d1fce57cf91a47a7107ac82a3004373a3",
+   "bytes": 90950096,
+   "sha256": "8735b7463ab3f72741dd6a95ae95b09250321a86d96144b52365013bf35604d7",
    "stats": {
     "congress": 117,
     "summary_files": 17805,
@@ -888,8 +888,8 @@
    "rows": 14278,
    "format": "parquet",
    "file": "us-bills-118.parquet",
-   "bytes": 44976715,
-   "sha256": "65ced0197459e2cb34426d414d7c3f14a9b1290c4abf1af5c364c9d2408396f2",
+   "bytes": 44976717,
+   "sha256": "0db8e1ee29b16d3e954256ecfbfa98fa32fa91fe9e5e8ef0c1feaf52e7524c13",
    "stats": {
     "congress": 118,
     "summary_files": 12149,
@@ -957,42 +957,42 @@
   },
   {
    "shard": "119",
-   "rows": 6729,
+   "rows": 6752,
    "format": "parquet",
    "file": "us-bills-119.parquet",
-   "bytes": 26377144,
-   "sha256": "f19b72412c1e46ed62a64fec7fec7120bf1eb6121fb2a3a3200921eed101f170",
+   "bytes": 26453661,
+   "sha256": "674a4425fa128c08db144a29cb6e47ded05d29b425286c4504528ec428283e72",
    "stats": {
     "congress": 119,
-    "summary_files": 6536,
-    "items": 6536,
-    "summaries": 6746,
-    "rows": 6729,
+    "summary_files": 6553,
+    "items": 6553,
+    "summaries": 6769,
+    "rows": 6752,
     "excluded_summaries": 17,
     "excluded_bills": 17,
-    "text_files": 24365,
-    "text_from_action": 6545,
-    "text_from_latest": 180,
+    "text_files": 24406,
+    "text_from_action": 6566,
+    "text_from_latest": 182,
     "text_missing": 4,
-    "bills": 6536
+    "bills": 6553
    },
    "by_type": {
     "hr": {
-     "summary_files": 3673,
-     "summaries": 3787,
-     "rows": 3770,
+     "summary_files": 3679,
+     "summaries": 3797,
+     "rows": 3780,
      "excluded_bills": 17
     },
     "s": {
-     "summary_files": 1771,
-     "summaries": 1836,
-     "rows": 1836,
+     "summary_files": 1778,
+     "summaries": 1845,
+     "rows": 1845,
      "excluded_bills": 0
     },
     "hres": {
-     "summary_files": 535,
-     "summaries": 536,
-     "rows": 536,
+     "summary_files": 539,
+     "summaries": 540,
+     "rows": 540,
      "excluded_bills": 0
     },
     "hjres": {
@@ -1028,18 +1028,18 @@
    }
   }
  ],
- "rows": 62144,
+ "rows": 62167,
  "totals": {
-  "text_from_action": 58985,
-  "text_from_latest": 3135,
+  "text_from_action": 59006,
+  "text_from_latest": 3137,
   "text_missing": 24,
   "excluded_bills": 128,
   "excluded_summaries": 146,
-  "summary_files": 53082,
-  "bills": 53082
+  "summary_files": 53099,
+  "bills": 53099
  },
  "refusals": [],
- "seconds": 207.6,
+ "seconds": 168.4,
  "sample_rows": 100,
  "publish": {
   "published": false,
