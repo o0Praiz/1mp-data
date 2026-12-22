@@ -1,0 +1,521 @@
+{
+ "library": "fda-decisions",
+ "title": "FDA regulatory decisions and enforcement actions, from openFDA bulk exports",
+ "built": "2026-12-22",
+ "built_at": "2026-12-22T17:36:46Z",
+ "shards_in_spec": [
+  "drug-drugsfda",
+  "drug-orangebook",
+  "drug-enforcement",
+  "device-510k",
+  "device-classification",
+  "device-pma",
+  "device-recall",
+  "device-enforcement",
+  "food-enforcement"
+ ],
+ "shards_built": [
+  "drug-drugsfda",
+  "drug-orangebook",
+  "drug-enforcement",
+  "device-510k",
+  "device-classification",
+  "device-pma",
+  "device-recall",
+  "device-enforcement",
+  "food-enforcement"
+ ],
+ "rotate": false,
+ "licence": {
+  "id": "CC0-1.0",
+  "name": "Creative Commons CC0 1.0 Universal",
+  "proof": "openFDA's own licensing page dedicates the content to the public domain under CC0 1.0.",
+  "proof_url": "https://open.fda.gov/license/",
+  "proof_read": "2026-10-12",
+  "source_statement": "As noted in the terms of service, unless otherwise noted, the content, data, documentation, code, and related materials on openFDA is public domain and made available with a Creative Commons CC0 1.0 Universal dedication.",
+  "statement_seen_in": "the body of https://open.fda.gov/license/, last modified May 27, 2014, read unchanged on 2026-10-12",
+  "gmdn_carve_out": "The same page says GMDN Term Code, Name and Definition are supplied under licence from The GMDN Agency and need a licence from them for commercial use and for AI training purposes. drop_fields below is the gate; no endpoint in this library has a GMDN field."
+ },
+ "schema": [
+  {
+   "name": "endpoint",
+   "type": "string",
+   "note": "the openFDA endpoint, e.g. device/510k. With record_key this is the row key"
+  },
+  {
+   "name": "record_key",
+   "type": "string",
+   "note": "the endpoint's own key, its parts joined with |. Unique within the endpoint"
+  },
+  {
+   "name": "key_fields",
+   "type": "string",
+   "note": "the source field name or names record_key was taken from, joined with |"
+  },
+  {
+   "name": "export_date",
+   "type": "string",
+   "note": "the export date openFDA published for this endpoint, read from download.json at build time"
+  },
+  {
+   "name": "record",
+   "type": "string",
+   "note": "the whole openFDA record as compact JSON with its keys sorted, minus the fields in drop_fields"
+  },
+  {
+   "name": "record_fields",
+   "type": "int32",
+   "note": "number of top-level fields in record"
+  },
+  {
+   "name": "record_len",
+   "type": "int32",
+   "note": "characters in record"
+  },
+  {
+   "name": "dropped_fields",
+   "type": "string",
+   "note": "the drop_fields this record carried before they were removed, joined with |. Empty when none"
+  },
+  {
+   "name": "application_number",
+   "type": "string",
+   "note": "drug/drugsfda and drug/orangebook. Empty elsewhere"
+  },
+  {
+   "name": "recall_number",
+   "type": "string",
+   "note": "the three enforcement endpoints. Empty elsewhere"
+  },
+  {
+   "name": "k_number",
+   "type": "string",
+   "note": "device/510k. Empty elsewhere"
+  },
+  {
+   "name": "pma_number",
+   "type": "string",
+   "note": "device/pma. Empty elsewhere"
+  },
+  {
+   "name": "supplement_number",
+   "type": "string",
+   "note": "device/pma. Empty elsewhere"
+  },
+  {
+   "name": "product_code",
+   "type": "string",
+   "note": "device/510k, device/classification, device/pma and device/recall. Empty elsewhere"
+  },
+  {
+   "name": "product_number",
+   "type": "string",
+   "note": "drug/orangebook. Empty elsewhere"
+  },
+  {
+   "name": "event_id",
+   "type": "string",
+   "note": "the three enforcement endpoints, and device/recall's res_event_number. Empty elsewhere"
+  },
+  {
+   "name": "partition_file",
+   "type": "string",
+   "note": "the name of the JSON file inside the source zip"
+  },
+  {
+   "name": "manifest_url",
+   "type": "string",
+   "note": "the download manifest this build read the export date and the record count from"
+  },
+  {
+   "name": "source_url",
+   "type": "string",
+   "note": "the openFDA bulk partition this row came from"
+  },
+  {
+   "name": "retrieved_at",
+   "type": "string",
+   "note": "UTC, when the source bytes were fetched"
+  },
+  {
+   "name": "sha256",
+   "type": "string",
+   "note": "sha256 of the source zip's bytes"
+  }
+ ],
+ "exclude": [],
+ "not_covered": [
+  "The adverse-event endpoints: drug/event, device/event, food/event, animalandveterinary/event and cosmetic/event. They are reports about individual people, carrying age, sex, weight and medical history. Personal data is out on docs/42 section 5 and on rail 1. This build never requests them, not even to count them; the record counts printed for them above come from openFDA's own download manifest.",
+  "device/udi. Its records carry GMDN Term Code, Name and Definition, and open.fda.gov/license says GMDN content needs a licence from The GMDN Agency for commercial use and for AI training purposes. docs/42 section 5 allows CC0 and CC-BY only, so it is out.",
+  "The multi-partition endpoints that are neither of the above: drug/label (14 partitions), other/nsde (3), device/registrationlisting (2) and animalandveterinary, device and drug event files. This library is built for single-partition endpoints, so that one endpoint is one zip and the whole library rebuilds daily inside the 20-minute budget.",
+  "Single-partition endpoints outside the administrative set O-32 named: device/covid19serology, drug/ndc, drug/shortages, other/historicaldocument, other/substance, other/unii, research/*, tobacco/problem and transparency/crl. Not refused on any rail, simply not in scope for O-32.",
+  "The contact fields listed under drop_fields. The decision record is here; the named individual is not.",
+  "Any interpretation. A row is the agency's administrative record, unchanged. This library says nothing about what an approval, a classification or a recall means."
+ ],
+ "sources": [
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/drug/drugsfda/drug-drugsfda-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 9472593,
+   "sha256": "72d07b1a204a26914cf3b3256b514ba3b2408716de6546c15f613a22ae9100f9"
+  },
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/drug/orangebook/drug-orangebook-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 2486566,
+   "sha256": "14df421586cc5880a98cc31a06b18579424584f53c4280056f44058b06548553"
+  },
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/drug/enforcement/drug-enforcement-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 4106199,
+   "sha256": "f279e9559fc24884cda2bdf6d8afbdef41a266d55e49906bfe52651066f9f578"
+  },
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/device/510k/device-510k-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 250671748,
+   "sha256": "6f34e78bb4f90729c7dd5230e3158b30e61220f82f6a85364a3bdb86cdfc2354"
+  },
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/device/classification/device-classification-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 3297145,
+   "sha256": "eec23698025f91b2ba2f98f42506487716a1cbb2027ab7e9cafa0668baae2d43"
+  },
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/device/pma/device-pma-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 22296721,
+   "sha256": "44cd8c7b601e74a8566c49128bdb75d8bb91cd679448ab38ba500f62ce035f7c"
+  },
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/device/recall/device-recall-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 291501753,
+   "sha256": "96d1b251567fb6c439d58fcaf3eda906eed3783d7227908fe6c8f25d89cf2027"
+  },
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/device/enforcement/device-enforcement-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 96570549,
+   "sha256": "62f9c17401cd329f2e326f810c8b9c188a2572df53478ea149015a84892a5ae6"
+  },
+  {
+   "url": "https://api.fda.gov/download.json",
+   "role": "manifest",
+   "size": 603052,
+   "sha256": "9c3315c67548d0081d36ce37b83514454dbc0b70ff21eae49858223931fd1103"
+  },
+  {
+   "url": "https://download.open.fda.gov/food/enforcement/food-enforcement-0001-of-0001.json.zip",
+   "role": "data",
+   "size": 5971900,
+   "sha256": "2bef73ef33abc35edeb1505f4ba1e2fb3d0db56807bcc98cefd5114ec8fc820d"
+  }
+ ],
+ "shards": [
+  {
+   "shard": "drug-drugsfda",
+   "rows": 29537,
+   "format": "parquet",
+   "file": "fda-decisions-drug-drugsfda.parquet",
+   "bytes": 8413582,
+   "sha256": "b05e63fe71609ddb1e90d75344be6e3a52c2bb1ff103d29328cef8163629072c",
+   "stats": {
+    "endpoint": "drug/drugsfda",
+    "shard": "drug-drugsfda",
+    "export_date": "2026-12-21",
+    "source_records": 29537,
+    "file_records": 29537,
+    "partition_records": 29537,
+    "records_read": 29537,
+    "rows_built": 29537,
+    "key_from_fallback": 0,
+    "dropped_fields": {},
+    "dropped_field_count": 0,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "drug-drugsfda-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  },
+  {
+   "shard": "drug-orangebook",
+   "rows": 49166,
+   "format": "parquet",
+   "file": "fda-decisions-drug-orangebook.parquet",
+   "bytes": 2912306,
+   "sha256": "81164e8e0248fae85369f601e6abd3fe4bab0a0a8472b310fa17878e3b6b6bd0",
+   "stats": {
+    "endpoint": "drug/orangebook",
+    "shard": "drug-orangebook",
+    "export_date": "2026-12-21",
+    "source_records": 49166,
+    "file_records": 49166,
+    "partition_records": 49166,
+    "records_read": 49166,
+    "rows_built": 49166,
+    "key_from_fallback": 0,
+    "dropped_fields": {},
+    "dropped_field_count": 0,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "drug-orangebook-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  },
+  {
+   "shard": "drug-enforcement",
+   "rows": 18237,
+   "format": "parquet",
+   "file": "fda-decisions-drug-enforcement.parquet",
+   "bytes": 3890464,
+   "sha256": "4b2faa0606858bfcffd708a9eaf2379e7409a3ede5398dd582b19d7ece1453e5",
+   "stats": {
+    "endpoint": "drug/enforcement",
+    "shard": "drug-enforcement",
+    "export_date": "2026-12-21",
+    "source_records": 18237,
+    "file_records": 18237,
+    "partition_records": 18237,
+    "records_read": 18237,
+    "rows_built": 18237,
+    "key_from_fallback": 1,
+    "dropped_fields": {},
+    "dropped_field_count": 0,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "drug-enforcement-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  },
+  {
+   "shard": "device-510k",
+   "rows": 177032,
+   "format": "parquet",
+   "file": "fda-decisions-device-510k.parquet",
+   "bytes": 155167704,
+   "sha256": "59d41a38d30c8450d46fc6a287d6e85b673560c8efca3cfaee5951328eca87f3",
+   "stats": {
+    "endpoint": "device/510k",
+    "shard": "device-510k",
+    "export_date": "2026-12-21",
+    "source_records": 177032,
+    "file_records": 177032,
+    "partition_records": 177032,
+    "records_read": 177032,
+    "rows_built": 177032,
+    "key_from_fallback": 0,
+    "dropped_fields": {
+     "contact": 177032
+    },
+    "dropped_field_count": 177032,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "device-510k-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  },
+  {
+   "shard": "device-classification",
+   "rows": 7108,
+   "format": "parquet",
+   "file": "fda-decisions-device-classification.parquet",
+   "bytes": 2992949,
+   "sha256": "33224245106c0bfd635a6f27ba9225b14466a692dbe3b825a76cd1da2eb566c4",
+   "stats": {
+    "endpoint": "device/classification",
+    "shard": "device-classification",
+    "export_date": "2026-12-21",
+    "source_records": 7108,
+    "file_records": 7108,
+    "partition_records": 7108,
+    "records_read": 7108,
+    "rows_built": 7108,
+    "key_from_fallback": 0,
+    "dropped_fields": {},
+    "dropped_field_count": 0,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "device-classification-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  },
+  {
+   "shard": "device-pma",
+   "rows": 57721,
+   "format": "parquet",
+   "file": "fda-decisions-device-pma.parquet",
+   "bytes": 13582926,
+   "sha256": "d021da29e430da5a2458d6aa77ec9ee92adf0ba8253162bb3652d6bdc93947cb",
+   "stats": {
+    "endpoint": "device/pma",
+    "shard": "device-pma",
+    "export_date": "2026-12-21",
+    "source_records": 57721,
+    "file_records": 57721,
+    "partition_records": 57721,
+    "records_read": 57721,
+    "rows_built": 57721,
+    "key_from_fallback": 0,
+    "dropped_fields": {},
+    "dropped_field_count": 0,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "device-pma-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  },
+  {
+   "shard": "device-recall",
+   "rows": 60043,
+   "format": "parquet",
+   "file": "fda-decisions-device-recall.parquet",
+   "bytes": 215564836,
+   "sha256": "d7db29ff77bcad817f130140b6eb592560cc28e32f0cb592cb95f9096b4f13ff",
+   "stats": {
+    "endpoint": "device/recall",
+    "shard": "device-recall",
+    "export_date": "2026-12-21",
+    "source_records": 60043,
+    "file_records": 60043,
+    "partition_records": 60043,
+    "records_read": 60043,
+    "rows_built": 60043,
+    "key_from_fallback": 0,
+    "dropped_fields": {
+     "additional_info_contact": 53269
+    },
+    "dropped_field_count": 53269,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "device-recall-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  },
+  {
+   "shard": "device-enforcement",
+   "rows": 40821,
+   "format": "parquet",
+   "file": "fda-decisions-device-enforcement.parquet",
+   "bytes": 91605576,
+   "sha256": "3c1611c3f7d1a02d6112f05e42ecf2fd104bdf8fc751b40eb3355d80a9ec510a",
+   "stats": {
+    "endpoint": "device/enforcement",
+    "shard": "device-enforcement",
+    "export_date": "2026-12-21",
+    "source_records": 40821,
+    "file_records": 40821,
+    "partition_records": 40821,
+    "records_read": 40821,
+    "rows_built": 40821,
+    "key_from_fallback": 1,
+    "dropped_fields": {},
+    "dropped_field_count": 0,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "device-enforcement-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  },
+  {
+   "shard": "food-enforcement",
+   "rows": 29717,
+   "format": "parquet",
+   "file": "fda-decisions-food-enforcement.parquet",
+   "bytes": 5873191,
+   "sha256": "eb3be02f34b17f48d89c94bc46304811226f1ad78c100bb3d82e98e7fb673a95",
+   "stats": {
+    "endpoint": "food/enforcement",
+    "shard": "food-enforcement",
+    "export_date": "2026-12-21",
+    "source_records": 29717,
+    "file_records": 29717,
+    "partition_records": 29717,
+    "records_read": 29717,
+    "rows_built": 29717,
+    "key_from_fallback": 1,
+    "dropped_fields": {},
+    "dropped_field_count": 0,
+    "gmdn_fields": 0,
+    "refusals": [],
+    "partition_file": "food-enforcement-0001-of-0001.json",
+    "file_last_updated": "2026-12-21"
+   },
+   "by_type": {}
+  }
+ ],
+ "rows": 469382,
+ "totals": {
+  "records_read": 469382,
+  "rows_built": 469382,
+  "dropped_field_count": 230301,
+  "gmdn_fields": 0,
+  "key_from_fallback": 3
+ },
+ "refusals": [],
+ "seconds": 86.4,
+ "sample_rows": 100,
+ "publish": {
+  "published": false,
+  "note": "HF_TOKEN missing: built, not published"
+ },
+ "status": "OK"
+}
