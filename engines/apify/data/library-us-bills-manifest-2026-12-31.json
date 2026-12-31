@@ -1,0 +1,1049 @@
+{
+ "library": "us-bills",
+ "title": "US bills and resolutions with their official summaries, 116th to 119th Congress",
+ "built": "2026-12-31",
+ "built_at": "2026-12-31T17:59:26Z",
+ "shards_in_spec": [
+  "116",
+  "117",
+  "118",
+  "119"
+ ],
+ "shards_built": [
+  "116",
+  "117",
+  "118",
+  "119"
+ ],
+ "rotate": false,
+ "licence": {
+  "id": "other-pd-us-gov",
+  "name": "US Government work, no copyright",
+  "proof": "17 U.S.C. \u00a7105",
+  "proof_url": "https://www.law.cornell.edu/uscode/text/17/105",
+  "source_statement": "Pursuant to Title 17 Section 105 of the United States Code, this file is not subject to copyright protection and is in the public domain.",
+  "statement_seen_in": "the dublinCore dc:rights element of every BILLSUM and BILLS XML file"
+ },
+ "schema": [
+  {
+   "name": "bill_id",
+   "type": "string",
+   "note": "congress-type-number, e.g. 119-hr-29"
+  },
+  {
+   "name": "congress",
+   "type": "int32"
+  },
+  {
+   "name": "type",
+   "type": "string",
+   "note": "hr, s, hres, sres, hjres, sjres, hconres or sconres"
+  },
+  {
+   "name": "number",
+   "type": "int32"
+  },
+  {
+   "name": "summary_id",
+   "type": "string",
+   "note": "govinfo summary-id, e.g. id119hr29v00"
+  },
+  {
+   "name": "version_code",
+   "type": "string",
+   "note": "the summary's version suffix, e.g. v00. With bill_id this is the row key"
+  },
+  {
+   "name": "title",
+   "type": "string"
+  },
+  {
+   "name": "summary_text",
+   "type": "string",
+   "note": "HTML stripped, paragraphs kept as blank-line breaks"
+  },
+  {
+   "name": "summary",
+   "type": "string",
+   "note": "alias of summary_text, so FiscalNote/billsum code runs unchanged"
+  },
+  {
+   "name": "summary_action_date",
+   "type": "string"
+  },
+  {
+   "name": "summary_action_desc",
+   "type": "string"
+  },
+  {
+   "name": "summary_chamber",
+   "type": "string"
+  },
+  {
+   "name": "origin_chamber",
+   "type": "string"
+  },
+  {
+   "name": "orig_publish_date",
+   "type": "string"
+  },
+  {
+   "name": "update_date",
+   "type": "string"
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "note": "bill text of the version the summary describes, else the latest available"
+  },
+  {
+   "name": "text_version_code",
+   "type": "string",
+   "note": "govinfo bill version, e.g. ih, eh, es, enr"
+  },
+  {
+   "name": "text_match",
+   "type": "string",
+   "note": "action if the version was chosen from the summary's action, latest if it fell back, none if no text was found"
+  },
+  {
+   "name": "text_len",
+   "type": "int32"
+  },
+  {
+   "name": "sum_len",
+   "type": "int32"
+  },
+  {
+   "name": "source_url",
+   "type": "string",
+   "note": "both source files, space separated"
+  },
+  {
+   "name": "source_url_summary",
+   "type": "string"
+  },
+  {
+   "name": "source_url_text",
+   "type": "string"
+  },
+  {
+   "name": "retrieved_at",
+   "type": "string",
+   "note": "UTC, when the source bytes were fetched"
+  },
+  {
+   "name": "sha256",
+   "type": "string",
+   "note": "sha256 of the summary source bytes, then of the text source bytes, space separated"
+  },
+  {
+   "name": "sha256_summary",
+   "type": "string"
+  },
+  {
+   "name": "sha256_text",
+   "type": "string"
+  }
+ ],
+ "exclude": [
+  {
+   "field": "title",
+   "match": "for the relief of",
+   "mode": "contains_ci",
+   "why": "private relief bills name a living person; personal data is out on docs/42 \u00a75. The rule runs on every measure type, not just hr and s"
+  }
+ ],
+ "not_covered": [
+  "Congresses before the 116th. FiscalNote/billsum covers the 103rd to the 115th, and California bills, which this library does not.",
+  "Private relief bills, excluded on the rule above. The rule runs on every measure type.",
+  "Measures with no official summary. govinfo publishes a summary only once CRS writes one, so a bill or resolution without one has no row here.",
+  "Amendments, treaties, conference reports and nominations. The eight measure types covered are hr, s, hres, sres, hjres, sjres, hconres and sconres."
+ ],
+ "sources": [
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/116/hr/BILLSUM-116-hr.zip",
+   "role": "summary",
+   "size": 11503004,
+   "sha256": "d33ef508147985005ad452379fe0dc759fef3560885dfe2aa9e8350afdd5fe24"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/1/hr/BILLS-116-1-hr.zip",
+   "role": "text",
+   "size": 50911294,
+   "sha256": "f0a1b2182c3d64e6eba8bfed5331482438efdec9900594b7e9282e5c6fd147f6"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/2/hr/BILLS-116-2-hr.zip",
+   "role": "text",
+   "size": 58309151,
+   "sha256": "f1a048dcb3dc4ebcdfd3dbc8faeb8d22b0f37b102fe0771e14d11aabe849185b"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/116/s/BILLSUM-116-s.zip",
+   "role": "summary",
+   "size": 6426770,
+   "sha256": "54f51f940514fb12b6cfb41162e5e2ff3ef482c6fe5bfe6c024cd8ee62701a34"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/1/s/BILLS-116-1-s.zip",
+   "role": "text",
+   "size": 31907949,
+   "sha256": "ff58679471d3010134ecb9929b73ac352c5d6995ed4541723eaa4aaadf205bdd"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/2/s/BILLS-116-2-s.zip",
+   "role": "text",
+   "size": 22665940,
+   "sha256": "77ceb343e614c5afbe4c0e4a12597892b944cc27b1585952cadea6c306676393"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/116/hres/BILLSUM-116-hres.zip",
+   "role": "summary",
+   "size": 1424087,
+   "sha256": "4c78d99eec034e0394af9d673a37956bbf94b08bcf42f567ec81aded1570aecd"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/1/hres/BILLS-116-1-hres.zip",
+   "role": "text",
+   "size": 2555024,
+   "sha256": "2fa7f59a177b8620adddaced522418aa567ec3a3695cca5fd1854862d3448c92"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/2/hres/BILLS-116-2-hres.zip",
+   "role": "text",
+   "size": 1808344,
+   "sha256": "42e0a018fa218f14e647b3392e1d5d97cfad75228b5614e3dbc9c8c96edc2401"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/116/hjres/BILLSUM-116-hjres.zip",
+   "role": "summary",
+   "size": 259197,
+   "sha256": "8c11d980a19bbb08855babdb9054b64b8af471f256c58e0a866c3d88e4fc448f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/1/hjres/BILLS-116-1-hjres.zip",
+   "role": "text",
+   "size": 716935,
+   "sha256": "218ac44cda64e6ba48cb29947c5f6e7bcc7892ea9a18c31963fc849c2036455b"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/2/hjres/BILLS-116-2-hjres.zip",
+   "role": "text",
+   "size": 85362,
+   "sha256": "f115630fab942ef272979bedc342e98d8568e8ccfce04bb016ac017fd9ec46ff"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/116/sres/BILLSUM-116-sres.zip",
+   "role": "summary",
+   "size": 898171,
+   "sha256": "354f53cc9450f041bea4e34ae05df51c0ea09fb6a1f7e2ab3e5156f976db4b64"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/1/sres/BILLS-116-1-sres.zip",
+   "role": "text",
+   "size": 1772886,
+   "sha256": "d2e6bfce4fb2011bca3f0eedce18f9439f23144d955fe2f393bcefb2ea8e04f1"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/2/sres/BILLS-116-2-sres.zip",
+   "role": "text",
+   "size": 1353248,
+   "sha256": "686286bae9c2623b9e1dd2037d06e7cdfd65a083e03b9c0f4bd4fd994918bef4"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/116/sjres/BILLSUM-116-sjres.zip",
+   "role": "summary",
+   "size": 94073,
+   "sha256": "8eaea7d388eed6c867c953abd6bb79d6913ee2f482467837ab780144afd50300"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/1/sjres/BILLS-116-1-sjres.zip",
+   "role": "text",
+   "size": 181682,
+   "sha256": "eef29256339ff1f09b98edd4258de36e87dc6310fc9f0807f01bd879a745751a"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/2/sjres/BILLS-116-2-sjres.zip",
+   "role": "text",
+   "size": 64104,
+   "sha256": "44bc5647e0a6d03585485fdd0a53011e97f0f972cd624c9740d5166d4bf2342d"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/116/hconres/BILLSUM-116-hconres.zip",
+   "role": "summary",
+   "size": 143307,
+   "sha256": "af5ea8fc9763bf88bd496f924658c18a202906bdbb6902ae2cb4947e1cf4c51e"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/1/hconres/BILLS-116-1-hconres.zip",
+   "role": "text",
+   "size": 313287,
+   "sha256": "1514c99d62ead5fa6717352debf2d8e7e22a7a87a126dc04cd2a7df7cb276142"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/2/hconres/BILLS-116-2-hconres.zip",
+   "role": "text",
+   "size": 184831,
+   "sha256": "bd3f4b2fe19704285c372e7673cc476a902f1115f6fbeff9c2adb03e58d5620f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/116/sconres/BILLSUM-116-sconres.zip",
+   "role": "summary",
+   "size": 60384,
+   "sha256": "511dd7e751002f09e481a9a49dd7d1de0fd89392d274b5e5f3769c0dda28b78f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/1/sconres/BILLS-116-1-sconres.zip",
+   "role": "text",
+   "size": 236895,
+   "sha256": "18d0c035040d4e97f3470e854ee5968e97f9722e59504ea049c5f9bbe0259ea4"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/116/2/sconres/BILLS-116-2-sconres.zip",
+   "role": "text",
+   "size": 82403,
+   "sha256": "386d8d37d2627a3bf48950092b61a2c61fd0f58e168b7e09534d1daf4c754f85"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/hr/BILLSUM-117-hr.zip",
+   "role": "summary",
+   "size": 12422565,
+   "sha256": "9640a2a8d9fc27fbbcd7f100035587dbb154cb108d8950d6cdad40ff0b7a550f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/1/hr/BILLS-117-1-hr.zip",
+   "role": "text",
+   "size": 61434327,
+   "sha256": "a84ba1c737001fd597b00ab12877ddb6bc64414f6840d4d4cc5419252ab26ef7"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/2/hr/BILLS-117-2-hr.zip",
+   "role": "text",
+   "size": 53883025,
+   "sha256": "f2948117a441b3081bcf9b31473d4c3aec29121bfd334b4c390ea4f7c4af326e"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/s/BILLSUM-117-s.zip",
+   "role": "summary",
+   "size": 6829316,
+   "sha256": "d070178b0789f75636b1947f9980b76f58bf50e4b39133044d6bae054571f58f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/1/s/BILLS-117-1-s.zip",
+   "role": "text",
+   "size": 34327803,
+   "sha256": "12c1cc2d9df209ee2a36dde4164241f52bd6052c6c6c673c5db2440da45e66e9"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/2/s/BILLS-117-2-s.zip",
+   "role": "text",
+   "size": 21389266,
+   "sha256": "b1796bfdc5256b1945bdda0adf0e4655ca5810843abc96f5f31c179460a7b812"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/hres/BILLSUM-117-hres.zip",
+   "role": "summary",
+   "size": 1725787,
+   "sha256": "aa4ed681705fc5a87a0cdde3f5bf8f83795a1a63221c826ba561be78517b53bb"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/1/hres/BILLS-117-1-hres.zip",
+   "role": "text",
+   "size": 2863165,
+   "sha256": "54dd0abec0d822b5c8d87ec0306a2e2cdfc566a46d9b9fa6b3738c648e2f2ad4"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/2/hres/BILLS-117-2-hres.zip",
+   "role": "text",
+   "size": 4812978,
+   "sha256": "96793ba5507c23d1d6b2d63ab5afc0dba6b2b8eee615286cd8b609d2b7674a91"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/hjres/BILLSUM-117-hjres.zip",
+   "role": "summary",
+   "size": 123618,
+   "sha256": "8ddf7254e5d500586e3d1518ab8cfe80c4bd91021878b334ed5a9a24668f372d"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/1/hjres/BILLS-117-1-hjres.zip",
+   "role": "text",
+   "size": 168385,
+   "sha256": "c9fee82de0c6e9563f4d0d2ce7091267ae45bc88c77530b3eb300ba1786435c7"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/2/hjres/BILLS-117-2-hjres.zip",
+   "role": "text",
+   "size": 92621,
+   "sha256": "6c06e0b0a62684a2c6521220745b03a6be80d43223cbbe63f9a2b1cd07020e9c"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/sres/BILLSUM-117-sres.zip",
+   "role": "summary",
+   "size": 984462,
+   "sha256": "7bb5ae52d81a826ee29f48c88b0415ff78c55a8fffc4d21a16abad0846376576"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/1/sres/BILLS-117-1-sres.zip",
+   "role": "text",
+   "size": 1845539,
+   "sha256": "1f906386afdaa0d5ee53f7577fefd4d09b8786ae3168404649230db77d4d1a0e"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/2/sres/BILLS-117-2-sres.zip",
+   "role": "text",
+   "size": 1612536,
+   "sha256": "41ab705b127e22b323774271eb8f30caecb63f126cfb66f4db2b9ed22b8a2349"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/sjres/BILLSUM-117-sjres.zip",
+   "role": "summary",
+   "size": 81319,
+   "sha256": "57bce22792849650a1ebfcfb23e574b5ef7de1696b8687a090947c7d51eae8f1"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/1/sjres/BILLS-117-1-sjres.zip",
+   "role": "text",
+   "size": 81028,
+   "sha256": "09b4e49a275ef860e0d7d3c25cf6f89e559c61b8ba2cf9a213da355bcc79dab9"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/2/sjres/BILLS-117-2-sjres.zip",
+   "role": "text",
+   "size": 92558,
+   "sha256": "b2697e8bd8aa6265c8f33739861971dac408e1022f6a5a11de262faac7a17b42"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/hconres/BILLSUM-117-hconres.zip",
+   "role": "summary",
+   "size": 145419,
+   "sha256": "79eefbbfdcd2ae7a1ea4206bd69f9f020fdecf4bd48da538db11d8debcdc7e1f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/1/hconres/BILLS-117-1-hconres.zip",
+   "role": "text",
+   "size": 309387,
+   "sha256": "3fc5afa59e3dcef109416c8f5dce954132449657c71d8edf03e60c9aa866ed4e"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/2/hconres/BILLS-117-2-hconres.zip",
+   "role": "text",
+   "size": 270917,
+   "sha256": "5b8ee2ffb1fc28274c2fb79743066aed9bdcd8487ec43d7bd4e94847a0858555"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/sconres/BILLSUM-117-sconres.zip",
+   "role": "summary",
+   "size": 62953,
+   "sha256": "c8093f54d03be47ba9aec38d567ae71f822317c52c5c35f9654d4ecebcb2af1f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/1/sconres/BILLS-117-1-sconres.zip",
+   "role": "text",
+   "size": 330171,
+   "sha256": "7b5af19b39e2b0b2e00a7d723ea12d3a39ffdcb40ea81f44d507c0a138ad2981"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/117/2/sconres/BILLS-117-2-sconres.zip",
+   "role": "text",
+   "size": 192327,
+   "sha256": "c451e8c577bdb5f17c2324c046632cde24a8569192b9563b6a28b9a85e4fce1c"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/hr/BILLSUM-118-hr.zip",
+   "role": "summary",
+   "size": 8816004,
+   "sha256": "257256043ab290e8e10d7b974b6cff3f6040f62bf52e856bdef0e7022d93ce7e"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/1/hr/BILLS-118-1-hr.zip",
+   "role": "text",
+   "size": 47893641,
+   "sha256": "448dbfbe272d2a37507d644fd92616e3525275a960dadbc8349e161251c23f3f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/2/hr/BILLS-118-2-hr.zip",
+   "role": "text",
+   "size": 42752161,
+   "sha256": "0b2e7853cc2d4ca6336110e8ba152d440deaa2593ec6f90925023020380d74d4"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/s/BILLSUM-118-s.zip",
+   "role": "summary",
+   "size": 4429005,
+   "sha256": "22f129b5f78ca4c3d945c844b488ec4017ed07573ae8ef82abd978251be61614"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/1/s/BILLS-118-1-s.zip",
+   "role": "text",
+   "size": 29847825,
+   "sha256": "cb4c2982283c59275a34e9101c5a82f3ce112927f446b6d2e2445e1b37b7b469"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/2/s/BILLS-118-2-s.zip",
+   "role": "text",
+   "size": 24185162,
+   "sha256": "864b449acb884d4697912121fee828a4388e2956e2ce3659d9edd3683871081b"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/hres/BILLSUM-118-hres.zip",
+   "role": "summary",
+   "size": 1629158,
+   "sha256": "442cd826c4074b1cac74eb92c75a3d18f4d662d14f20afa92411c194d1a57b92"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/1/hres/BILLS-118-1-hres.zip",
+   "role": "text",
+   "size": 3195396,
+   "sha256": "c3048330b6472ae6721c4041294d5633bd1a1fd85474a1aaf56fcdcf48c44a90"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/2/hres/BILLS-118-2-hres.zip",
+   "role": "text",
+   "size": 3121854,
+   "sha256": "cc03ebfdbd29b9e130347ffccfa5bf93df02d69a2fcf80c08091c9780a6f25d2"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/hjres/BILLSUM-118-hjres.zip",
+   "role": "summary",
+   "size": 152581,
+   "sha256": "fe1d0cdcff9bcdb950402dfadf85abd347ed6dc57d28a791989b12d21a8fd398"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/1/hjres/BILLS-118-1-hjres.zip",
+   "role": "text",
+   "size": 323068,
+   "sha256": "e72ec6b36668c08e2f2c867974998e6ca278320e8c0c219c273e38c49c185178"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/2/hjres/BILLS-118-2-hjres.zip",
+   "role": "text",
+   "size": 271762,
+   "sha256": "33d5d9dc6fc65cc47f356e34e0feaf4b9b5caae65ac5187ef808fb98e677ef91"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/sres/BILLSUM-118-sres.zip",
+   "role": "summary",
+   "size": 984037,
+   "sha256": "769c83d4b6ca50b743269861c72d1698eefcb08338a39c1392cc4902464fd8f5"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/1/sres/BILLS-118-1-sres.zip",
+   "role": "text",
+   "size": 1813009,
+   "sha256": "8b6199d417a9859a83110740237647c631c63222172ea207ab12faf5ab1fcc60"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/2/sres/BILLS-118-2-sres.zip",
+   "role": "text",
+   "size": 1477885,
+   "sha256": "09311417628220b14bdd08271ce0ea8330ec2a111a6032379e696bbab231fe78"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/sjres/BILLSUM-118-sjres.zip",
+   "role": "summary",
+   "size": 80231,
+   "sha256": "1237aef45b8aef3f7ac53b8be1f61402bdf796e0eb0521c83348c15715d097ee"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/1/sjres/BILLS-118-1-sjres.zip",
+   "role": "text",
+   "size": 158930,
+   "sha256": "3b5946140f385206b8e216a4a9ff2f10ac06cb296f0e710d5f07f6669ab0d1e6"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/2/sjres/BILLS-118-2-sjres.zip",
+   "role": "text",
+   "size": 134061,
+   "sha256": "89cf03dd2b8743519d6e906c7155a6954e6652098b6e2199c07d6a1918f85f5e"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/hconres/BILLSUM-118-hconres.zip",
+   "role": "summary",
+   "size": 132654,
+   "sha256": "621996c4ebe8c3c80d39f7b713be3461274df7c88da8e08874c804decb2c9496"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/1/hconres/BILLS-118-1-hconres.zip",
+   "role": "text",
+   "size": 321866,
+   "sha256": "1be87bf20d9f8debaa64aaef89f9f44ede5a1777e5a997612c0225e01871d922"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/2/hconres/BILLS-118-2-hconres.zip",
+   "role": "text",
+   "size": 252904,
+   "sha256": "866fa96e6d7a852f2badc8919c7f5e15f0a0f774e920824ba97d14cd0fc953d3"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/sconres/BILLSUM-118-sconres.zip",
+   "role": "summary",
+   "size": 45351,
+   "sha256": "833a266540dc5c55eebb37a3c3e0f78cd729e8440816c486bba53b07e86d90e9"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/1/sconres/BILLS-118-1-sconres.zip",
+   "role": "text",
+   "size": 104641,
+   "sha256": "944cbc82de5ba40a5e84857153c4928a10c1c1059ccff6bbf2d269a735d7cc0d"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/118/2/sconres/BILLS-118-2-sconres.zip",
+   "role": "text",
+   "size": 128303,
+   "sha256": "5e93a0b8353b20adfa60352db6ddb3da78ad69798550e6ae28b05b874e64f3f4"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/hr/BILLSUM-119-hr.zip",
+   "role": "summary",
+   "size": 5237190,
+   "sha256": "22d7341c140528e8d2f12de7b137ede05670dbe1c8b545bb82d73ae68faee057"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119-1-hr.zip",
+   "role": "text",
+   "size": 45729118,
+   "sha256": "816b99d06e9233fe500f96089e38e5c3d77677c6ae4711c72d49e2215d8d1501"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/hr/BILLS-119-2-hr.zip",
+   "role": "text",
+   "size": 55086530,
+   "sha256": "f896be1eb6e4abd658b64407f05cc01a8f0f5cb7383eb2dedf71aa9840149c74"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/s/BILLSUM-119-s.zip",
+   "role": "summary",
+   "size": 2503467,
+   "sha256": "21fef0e095ce15989b9c59343fa2a92cee779a8624d39b222af3efd314abb260"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/s/BILLS-119-1-s.zip",
+   "role": "text",
+   "size": 29536427,
+   "sha256": "2a0ac57b6b57e4ec173a9378bf8488d99b6a626626c2b4518c00f7b7d906181e"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/s/BILLS-119-2-s.zip",
+   "role": "text",
+   "size": 26192551,
+   "sha256": "d822e1b4c0bc1770991111ff2052750aaa59320356abab255161f47708c0e430"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/hres/BILLSUM-119-hres.zip",
+   "role": "summary",
+   "size": 678848,
+   "sha256": "d1e1d460b9e33003927ba3db8b69733f72154ade294d3bcc0e4e8354025e0a93"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/hres/BILLS-119-1-hres.zip",
+   "role": "text",
+   "size": 3053036,
+   "sha256": "38ec677440bfc7ae6a8ad4971f7434395b2d1bc7472e34ef687cd0103b115c07"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/hres/BILLS-119-2-hres.zip",
+   "role": "text",
+   "size": 2982594,
+   "sha256": "4bb8959cea63c60d178729802b5ed7b9d6450b9d70bc28ec989a07e140e5dd4f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/hjres/BILLSUM-119-hjres.zip",
+   "role": "summary",
+   "size": 140213,
+   "sha256": "f2b0177b5a6871d7a2b0497d690dc8aebd2339cddc23fbf10bf0f737b5c6801a"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/hjres/BILLS-119-1-hjres.zip",
+   "role": "text",
+   "size": 319851,
+   "sha256": "a9acfa5eea25e81d7e96676e518b95701c2521e5fdc9d585fba989bf8a78a97c"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/hjres/BILLS-119-2-hjres.zip",
+   "role": "text",
+   "size": 229669,
+   "sha256": "c72647435e451823b97ead0d625db1ad233c1cbab113bcfa4098e047b079f360"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/sres/BILLSUM-119-sres.zip",
+   "role": "summary",
+   "size": 365033,
+   "sha256": "703c97e157ee177c7fbd342ab119882b25bf70d3848dec8931c0578b25c10d1a"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/sres/BILLS-119-1-sres.zip",
+   "role": "text",
+   "size": 1916306,
+   "sha256": "d436fadbf1974a66a5ad2f6618f779d8a72202313b0252f29f171be84fc0d0d4"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/sres/BILLS-119-2-sres.zip",
+   "role": "text",
+   "size": 1509536,
+   "sha256": "c5d39226b26fe08edd7e7559c6bc80738d6a952b26276dea32ee767c7a737a02"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/sjres/BILLSUM-119-sjres.zip",
+   "role": "summary",
+   "size": 120886,
+   "sha256": "5ed3d93226664fca82f2abc6cea9528910649b2fcd0c9da255c4429604bb0448"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/sjres/BILLS-119-1-sjres.zip",
+   "role": "text",
+   "size": 224893,
+   "sha256": "9354e1fb32c30e7c6b89d621a459f2cdc52d80838e6e9a3b09a93764e9252c87"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/sjres/BILLS-119-2-sjres.zip",
+   "role": "text",
+   "size": 283894,
+   "sha256": "411acd2df834759e566bbb3386fef5e13ac4e1905549012566193b681bfe2a31"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/hconres/BILLSUM-119-hconres.zip",
+   "role": "summary",
+   "size": 70195,
+   "sha256": "c4c9e4f18e86225047281020d606b0e75f16ef2fa0d1d00abe2729619cb6ea5d"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/hconres/BILLS-119-1-hconres.zip",
+   "role": "text",
+   "size": 426194,
+   "sha256": "9fb23f192c60ef49afd8fd7978944c3a2245afa1f8603c6ae7fca09ad602e57d"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/hconres/BILLS-119-2-hconres.zip",
+   "role": "text",
+   "size": 288015,
+   "sha256": "92ed2efed814fc8a670036da80341a9e095d05216cd0f34d61c93e1b209f647f"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSUM/119/sconres/BILLSUM-119-sconres.zip",
+   "role": "summary",
+   "size": 22479,
+   "sha256": "5283283930a370bcd55af63d9a72bb47ec8e849b6132a6db7a5e29f2a3d5fa8d"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/1/sconres/BILLS-119-1-sconres.zip",
+   "role": "text",
+   "size": 173935,
+   "sha256": "f53a44f1c3bf11c00c7d20b3a3637aff74a997e28b7376fe493ad85d6d113663"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/sconres/BILLS-119-2-sconres.zip",
+   "role": "text",
+   "size": 231309,
+   "sha256": "03acb80e2f8fd6ac8746f8babc54a7e22ad05b4dbba809638ebc16efde27bffc"
+  }
+ ],
+ "shards": [
+  {
+   "shard": "116",
+   "rows": 19937,
+   "format": "parquet",
+   "file": "us-bills-116.parquet",
+   "bytes": 81338011,
+   "sha256": "9b91a4a32a2798f6e9ab71fd53a6643493378895d379ea1b20c87b2326f7fbcc",
+   "stats": {
+    "congress": 116,
+    "summary_files": 16592,
+    "items": 16592,
+    "summaries": 19999,
+    "rows": 19937,
+    "excluded_summaries": 62,
+    "excluded_bills": 55,
+    "text_files": 20446,
+    "text_from_action": 18915,
+    "text_from_latest": 1022,
+    "text_missing": 0,
+    "bills": 16592
+   },
+   "by_type": {
+    "hr": {
+     "summary_files": 9061,
+     "summaries": 10710,
+     "rows": 10660,
+     "excluded_bills": 43
+    },
+    "s": {
+     "summary_files": 5078,
+     "summaries": 5948,
+     "rows": 5936,
+     "excluded_bills": 12
+    },
+    "hres": {
+     "summary_files": 1273,
+     "summaries": 1521,
+     "rows": 1521,
+     "excluded_bills": 0
+    },
+    "hjres": {
+     "summary_files": 110,
+     "summaries": 148,
+     "rows": 148,
+     "excluded_bills": 0
+    },
+    "sres": {
+     "summary_files": 808,
+     "summaries": 1287,
+     "rows": 1287,
+     "excluded_bills": 0
+    },
+    "sjres": {
+     "summary_files": 82,
+     "summaries": 124,
+     "rows": 124,
+     "excluded_bills": 0
+    },
+    "hconres": {
+     "summary_files": 128,
+     "summaries": 179,
+     "rows": 179,
+     "excluded_bills": 0
+    },
+    "sconres": {
+     "summary_files": 52,
+     "summaries": 82,
+     "rows": 82,
+     "excluded_bills": 0
+    }
+   }
+  },
+  {
+   "shard": "117",
+   "rows": 21200,
+   "format": "parquet",
+   "file": "us-bills-117.parquet",
+   "bytes": 90945629,
+   "sha256": "8a0c921ec2ea41eb5b8d703f95747443876f6a00fc9023fafa6351f37143f157",
+   "stats": {
+    "congress": 117,
+    "summary_files": 17805,
+    "items": 17805,
+    "summaries": 21255,
+    "rows": 21200,
+    "excluded_summaries": 55,
+    "excluded_bills": 44,
+    "text_files": 21402,
+    "text_from_action": 20071,
+    "text_from_latest": 1119,
+    "text_missing": 10,
+    "bills": 17805
+   },
+   "by_type": {
+    "hr": {
+     "summary_files": 9690,
+     "summaries": 11203,
+     "rows": 11155,
+     "excluded_bills": 37
+    },
+    "s": {
+     "summary_files": 5355,
+     "summaries": 6321,
+     "rows": 6314,
+     "excluded_bills": 7
+    },
+    "hres": {
+     "summary_files": 1530,
+     "summaries": 1814,
+     "rows": 1814,
+     "excluded_bills": 0
+    },
+    "hjres": {
+     "summary_files": 106,
+     "summaries": 117,
+     "rows": 117,
+     "excluded_bills": 0
+    },
+    "sres": {
+     "summary_files": 877,
+     "summaries": 1461,
+     "rows": 1461,
+     "excluded_bills": 0
+    },
+    "sjres": {
+     "summary_files": 70,
+     "summaries": 90,
+     "rows": 90,
+     "excluded_bills": 0
+    },
+    "hconres": {
+     "summary_files": 125,
+     "summaries": 160,
+     "rows": 160,
+     "excluded_bills": 0
+    },
+    "sconres": {
+     "summary_files": 52,
+     "summaries": 89,
+     "rows": 89,
+     "excluded_bills": 0
+    }
+   }
+  },
+  {
+   "shard": "118",
+   "rows": 14278,
+   "format": "parquet",
+   "file": "us-bills-118.parquet",
+   "bytes": 45096230,
+   "sha256": "f46d6cb8a3e67311f91341c4f1ed49f0fe17941c0c06e459684dba5a4490b2a9",
+   "stats": {
+    "congress": 118,
+    "summary_files": 12149,
+    "items": 12149,
+    "summaries": 14290,
+    "rows": 14278,
+    "excluded_summaries": 12,
+    "excluded_bills": 12,
+    "text_files": 22922,
+    "text_from_action": 13454,
+    "text_from_latest": 814,
+    "text_missing": 10,
+    "bills": 12149
+   },
+   "by_type": {
+    "hr": {
+     "summary_files": 6276,
+     "summaries": 7278,
+     "rows": 7267,
+     "excluded_bills": 11
+    },
+    "s": {
+     "summary_files": 3184,
+     "summaries": 3602,
+     "rows": 3601,
+     "excluded_bills": 1
+    },
+    "hres": {
+     "summary_files": 1464,
+     "summaries": 1605,
+     "rows": 1605,
+     "excluded_bills": 0
+    },
+    "hjres": {
+     "summary_files": 120,
+     "summaries": 164,
+     "rows": 164,
+     "excluded_bills": 0
+    },
+    "sres": {
+     "summary_files": 886,
+     "summaries": 1374,
+     "rows": 1374,
+     "excluded_bills": 0
+    },
+    "sjres": {
+     "summary_files": 62,
+     "summaries": 77,
+     "rows": 77,
+     "excluded_bills": 0
+    },
+    "hconres": {
+     "summary_files": 117,
+     "summaries": 145,
+     "rows": 145,
+     "excluded_bills": 0
+    },
+    "sconres": {
+     "summary_files": 40,
+     "summaries": 45,
+     "rows": 45,
+     "excluded_bills": 0
+    }
+   }
+  },
+  {
+   "shard": "119",
+   "rows": 7047,
+   "format": "parquet",
+   "file": "us-bills-119.parquet",
+   "bytes": 27810194,
+   "sha256": "7cc20ff43dd2d6aad2cd79db16eba7f898fedfec436e3d635965c8ea00777d4a",
+   "stats": {
+    "congress": 119,
+    "summary_files": 6775,
+    "items": 6775,
+    "summaries": 7064,
+    "rows": 7047,
+    "excluded_summaries": 17,
+    "excluded_bills": 17,
+    "text_files": 25073,
+    "text_from_action": 6827,
+    "text_from_latest": 216,
+    "text_missing": 4,
+    "bills": 6775
+   },
+   "by_type": {
+    "hr": {
+     "summary_files": 3730,
+     "summaries": 3906,
+     "rows": 3889,
+     "excluded_bills": 17
+    },
+    "s": {
+     "summary_files": 1820,
+     "summaries": 1900,
+     "rows": 1900,
+     "excluded_bills": 0
+    },
+    "hres": {
+     "summary_files": 607,
+     "summaries": 609,
+     "rows": 609,
+     "excluded_bills": 0
+    },
+    "hjres": {
+     "summary_files": 109,
+     "summaries": 128,
+     "rows": 128,
+     "excluded_bills": 0
+    },
+    "sres": {
+     "summary_files": 335,
+     "summaries": 339,
+     "rows": 339,
+     "excluded_bills": 0
+    },
+    "sjres": {
+     "summary_files": 99,
+     "summaries": 105,
+     "rows": 105,
+     "excluded_bills": 0
+    },
+    "hconres": {
+     "summary_files": 58,
+     "summaries": 60,
+     "rows": 60,
+     "excluded_bills": 0
+    },
+    "sconres": {
+     "summary_files": 17,
+     "summaries": 17,
+     "rows": 17,
+     "excluded_bills": 0
+    }
+   }
+  }
+ ],
+ "rows": 62462,
+ "totals": {
+  "text_from_action": 59267,
+  "text_from_latest": 3171,
+  "text_missing": 24,
+  "excluded_bills": 128,
+  "excluded_summaries": 146,
+  "summary_files": 53321,
+  "bills": 53321
+ },
+ "refusals": [],
+ "seconds": 476.6,
+ "sample_rows": 100,
+ "publish": {
+  "published": false,
+  "note": "HF_TOKEN missing: built, not published"
+ },
+ "status": "OK"
+}
